@@ -134,3 +134,24 @@ Try to Monitoring with [VisualVM](https://visualvm.github.io/)
 4. mediatype-header-based (e.g. Accept: application/json; version=1 vs. Accept: application/json; version=2)
 
 
+### 5.1 Path-based mapping 
+* /api/v1/hello
+* /api/v2/hello
+
+HelloController.java
+```
+@RestController
+public class HelloController {
+
+    @GetMapping(value = "/hello", version = "1")
+    public Message sayHi(){
+        return new Message("Hello Testing with Spring Boot 4.0.0 v1");
+    }
+
+    @GetMapping(value = "/hello", version = "2")
+    public Message sayHi2(){
+        return new Message("Hello Testing with Spring Boot 4.0.0 v2 ");
+    }
+}
+```
+
