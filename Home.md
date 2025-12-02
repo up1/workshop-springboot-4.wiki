@@ -10,7 +10,7 @@
     * OpenTelemetry
     * [Appender Instrumentation for Logback](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/logback/logback-appender-1.0/library/README.md)
 
-## Step 2 :: Develop REST API
+## Step 2 :: [Develop REST API](https://github.com/up1/workshop-springboot-4/wiki/Develop-REST-API)
 * Create REST Controller
 * API Documentation with Swagger or OpenAPI
 * How to test REST Controller ?
