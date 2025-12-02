@@ -108,3 +108,17 @@ class HelloControllerTest {
     }
 }
 ```
+
+## 4. Working with Virtual Thread
+
+### 4.1 Config in file `application.properties`
+```
+spring.threads.virtual.enabled=true
+```
+
+### 4.2 Load testing
+```
+$wrk -t 5 -c 100 -d 10s http://localhost:8080/hello
+```
+
+Try to Monitoring with [VisualVM](https://visualvm.github.io/)
