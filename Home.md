@@ -14,3 +14,5 @@
 * Create REST Controller
 * API Documentation with Swagger or OpenAPI
 * How to test REST Controller ?
+* API versioning
+* Virtual thread
