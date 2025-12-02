@@ -29,7 +29,8 @@ logging.structured.ecs.service.node-name=Primary
 
 Edit file `pom.xml`
 ```
-<groupId>org.springframework.boot</groupId>
+<dependency>
+  <groupId>org.springframework.boot</groupId>
   <artifactId>spring-boot-starter-actuator</artifactId>
 </dependency>
 <dependency>
