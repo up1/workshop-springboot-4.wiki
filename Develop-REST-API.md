@@ -135,8 +135,8 @@ Try to Monitoring with [VisualVM](https://visualvm.github.io/)
 
 
 ### 5.1 Path-based mapping 
-* /api/v1/hello
-* /api/v2/hello
+* GET /api/v1/hello
+* GET /api/v2/hello
 
 HelloController.java
 ```
@@ -154,4 +154,30 @@ public class HelloController {
     }
 }
 ```
+
+Create config for API Versioning in file `ApiConfig.java`
+```
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.method.HandlerTypePredicate;
+import org.springframework.web.servlet.config.annotation.ApiVersionConfigurer;
+import org.springframework.web.servlet.config.annotation.PathMatchConfigurer;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
+@Configuration
+public class ApiConfig implements WebMvcConfigurer {
+
+    @Override
+    public void configureApiVersioning(ApiVersionConfigurer configurer) {
+        configurer.usePathSegment(1);
+    }
+
+    @Override
+    public void configurePathMatch(PathMatchConfigurer configurer) {
+        configurer.addPathPrefix("/api/v{version}", HandlerTypePredicate.forAnnotation(RestController.class));
+    }
+
+}
+```
+
 
