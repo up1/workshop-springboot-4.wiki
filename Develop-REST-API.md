@@ -110,6 +110,8 @@ class HelloControllerTest {
 ```
 
 ## 4. Working with Virtual Thread
+* Reduce number of threads
+* Reduce memory usage
 
 ### 4.1 Config in file `application.properties`
 ```
