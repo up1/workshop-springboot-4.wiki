@@ -19,3 +19,10 @@ logging.structured.ecs.service.version=1
 logging.structured.ecs.service.environment=Production
 logging.structured.ecs.service.node-name=Primary
 ```
+
+
+
+
+
+### Reference websites
+* https://www.baeldung.com/spring-boot-structured-logging
