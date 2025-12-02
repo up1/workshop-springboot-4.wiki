@@ -1,5 +1,5 @@
-# Workshop with Spring Boot 4.0.0
-
+# Workshop with [Spring Boot 4.0.0](https://spring.io/blog/2025/11/20/spring-boot-4-0-0-available-now)
+* https://spring.io/projects/spring-boot
 
 ## Step 1 :: Create project at [Spring Initializr](https://start.spring.io/)
   * Spring Web 
