@@ -227,6 +227,51 @@ $curl --location 'http://localhost:8080/hello' --header 'X-API-Version: 1'
 $curl --location 'http://localhost:8080/hello' --header 'X-API-Version: 2'
 ```
 
+### 5.4 Mediatype-header-based
+* GET /hello 
+  * Accept: application/json;version=1
+* GET /hello 
+  * Accept: application/json;version=1
+
+Edit file `ApiConfig.java`
+```
+@Configuration
+public class ApiConfig implements WebMvcConfigurer {
+
+    @Override
+    public void configureApiVersioning(ApiVersionConfigurer configurer) {
+        configurer.useMediaTypeParameter(MediaType.APPLICATION_JSON, "version")
+                .addSupportedVersions("1", "2")
+                .setDefaultVersion("1");
+    }
+
+}
+```
+
+Edit file `HelloController.java`
+```
+@RestController
+public class HelloController {
+
+    @GetMapping(value = "/hello", version = "1", produces = "application/json")
+    public Message sayHi(){
+        return new Message("Hello Testing with Spring Boot 4.0.0 v1");
+    }
+
+    @GetMapping(value = "/hello", version = "2", produces = "application/json")
+    public Message sayHi2(){
+        return new Message("Hello Testing with Spring Boot 4.0.0 v2");
+    }
+}
+```
+
+Testing
+```
+$curl --location 'http://localhost:8080/hello' --header 'Accept: application/json;version=1'
+
+$curl --location 'http://localhost:8080/hello' --header 'Accept: application/json;version=2'
+```
+
 
 
 
