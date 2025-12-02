@@ -55,5 +55,8 @@ record Message(String message){}
 </dependency>
 ```
 
+### 2.2 URL of Swagger UI
+* http://localhost:8080/swagger-ui/index.html
+
 
 ## 3. How to test REST Controller ?
