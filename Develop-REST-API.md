@@ -109,7 +109,7 @@ class HelloControllerTest {
 }
 ```
 
-## 4. Working with Virtual Thread
+## 4. Working with [Virtual Thread in Java 21+](https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html)
 * Reduce number of threads
 * Reduce memory usage
 
