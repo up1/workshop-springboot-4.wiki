@@ -5,8 +5,14 @@
 
 
 ## 1. [Logging](https://docs.spring.io/spring-boot/reference/features/logging.html) with Structured log
+* JSON format
 
 Edit file `application.properties`
 ```
 logging.structured.format.console=ecs
+
+logging.structured.ecs.service.name=HelloService
+logging.structured.ecs.service.version=1
+logging.structured.ecs.service.environment=Production
+logging.structured.ecs.service.node-name=Primary
 ```
