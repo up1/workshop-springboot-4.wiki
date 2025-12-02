@@ -60,7 +60,8 @@ record Message(String message){}
 
 
 ## 3. How to test REST Controller ?
-* Spring Boot Test
+* API testing with Postman and [newman](https://www.npmjs.com/package/newman)
+* [Spring Boot Test](https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html)
   * @SpringBootTest
   * @WebMVCTest
 
