@@ -180,4 +180,27 @@ public class ApiConfig implements WebMvcConfigurer {
 }
 ```
 
+### 5.2 Query-parameter-based
+* GET /hello/version=1
+* GET /hello/version=2
+
+Edit file `ApiConfig.java`
+```
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.config.annotation.ApiVersionConfigurer;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
+@Configuration
+public class ApiConfig implements WebMvcConfigurer {
+
+    @Override
+    public void configureApiVersioning(ApiVersionConfigurer configurer) {
+        configurer.useQueryParam("version");
+    }
+
+}
+```
+
+
+
 
