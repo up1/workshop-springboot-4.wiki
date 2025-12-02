@@ -1,5 +1,7 @@
 # Workshop with Spring Boot 4.0.0
-* Create project at [Spring Initializr](https://start.spring.io/)
+
+
+## Step 1 :: Create project at [Spring Initializr](https://start.spring.io/)
   * Spring Web 
   * Spring Data JPA
   * H2 Database
