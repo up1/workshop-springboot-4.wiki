@@ -76,6 +76,53 @@ management.opentelemetry.tracing.export.otlp.endpoint=http://localhost:4318/v1/t
 management.opentelemetry.logging.export.otlp.endpoint=http://localhost:4318/v1/logs
 ```
 
+### 2.4 Install OpenTelemetry Appender in Spring Boot
+
+Create file `InstallOpenTelemetryAppender.java`
+```
+import io.opentelemetry.api.OpenTelemetry;
+import org.springframework.beans.factory.InitializingBean;
+import io.opentelemetry.instrumentation.logback.appender.v1_0.OpenTelemetryAppender;
+
+class InstallOpenTelemetryAppender implements InitializingBean {
+
+    private final OpenTelemetry openTelemetry;
+
+    InstallOpenTelemetryAppender(OpenTelemetry openTelemetry) {
+        this.openTelemetry = openTelemetry;
+    }
+
+    @Override
+    public void afterPropertiesSet() {
+        OpenTelemetryAppender.install(this.openTelemetry);
+    }
+
+}
+```
+
+Create file `OpenTelemetryConfiguration.java`
+```
+import io.opentelemetry.api.OpenTelemetry;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.server.observation.OpenTelemetryServerRequestObservationConvention;
+
+@Configuration(proxyBeanMethods = false)
+public class OpenTelemetryConfiguration {
+
+    @Bean
+    InstallOpenTelemetryAppender installOpenTelemetryAppender(OpenTelemetry openTelemetry) {
+        return new InstallOpenTelemetryAppender(openTelemetry);
+    }
+
+    @Bean
+    OpenTelemetryServerRequestObservationConvention openTelemetryServerRequestObservationConvention() {
+        return new OpenTelemetryServerRequestObservationConvention();
+    }
+}
+```
+
 ## 3. Write log in Controller
 ```
 import org.slf4j.Logger;
