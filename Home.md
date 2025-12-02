@@ -16,3 +16,8 @@
 * How to test REST Controller ?
 * API versioning
 * Virtual thread
+
+## Step 3 :: [Observable service](https://github.com/up1/workshop-springboot-4/wiki/Observability-of-Services)
+* Logging
+* Application Metric
+* Distributed Tracing
