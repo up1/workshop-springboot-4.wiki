@@ -44,6 +44,16 @@ record Message(String message){}
 ```
 
 ## 2. API Documentation with Swagger or OpenAPI
+* [Spring Doc](https://springdoc.org/)
+
+### 2.1 Add dependency in file `pom.xml`
+```
+<dependency>
+    <groupId>org.springdoc</groupId>
+    <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+    <version>3.0.0</version>
+</dependency>
+```
 
 
 ## 3. How to test REST Controller ?
