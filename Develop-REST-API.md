@@ -201,6 +201,32 @@ public class ApiConfig implements WebMvcConfigurer {
 }
 ```
 
+### 5.3 Request-header-based
+* GET /hello 
+  * X-API-Version: 1
+* GET /hello 
+  * X-API-Version: 2
+
+Edit file `ApiConfig.java`
+```
+@Configuration
+public class ApiConfig implements WebMvcConfigurer {
+
+    @Override
+    public void configureApiVersioning(ApiVersionConfigurer configurer) {
+        configurer.useRequestHeader("X-API-Version");
+    }
+
+}
+```
+
+Testing
+```
+$curl --location 'http://localhost:8080/hello' --header 'X-API-Version: 1'
+
+$curl --location 'http://localhost:8080/hello' --header 'X-API-Version: 2'
+```
+
 
 
 
