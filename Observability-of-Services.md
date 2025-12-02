@@ -5,7 +5,10 @@
 
 
 ## 1. [Logging](https://docs.spring.io/spring-boot/reference/features/logging.html) with Structured log
-* JSON format
+* JSON format with ...
+  * Elastic Common Schema = `ecs`
+  * Graylog Extended Log Format = `gelf`
+  * Logstash Format = `logstash`
 
 Edit file `application.properties`
 ```
