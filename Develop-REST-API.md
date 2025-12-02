@@ -124,3 +124,13 @@ $wrk -t 5 -c 100 -d 10s http://localhost:8080/hello
 ```
 
 Try to Monitoring with [VisualVM](https://visualvm.github.io/)
+
+## 5. [API Versioning](https://docs.spring.io/spring-framework/reference/web/webmvc-versioning.html)
+
+### ApiVersionStrategy ?
+1. path-based mapping (e.g. /api/v1/hello vs. /api/v2/hello)
+2. query-parameter-based (e.g. /hello?version=1 vs. /hello?version=2)
+3. request-header-based (e.g. X-API-Version: 1 vs. X-API-Version: 2)
+4. mediatype-header-based (e.g. Accept: application/json; version=1 vs. Accept: application/json; version=2)
+
+
