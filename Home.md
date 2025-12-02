@@ -1,1 +1,9 @@
-Welcome to the workshop-springboot-4 wiki!
+# Workshop with Spring Boot 4.0.0
+* Create project at [Spring Initializr](https://start.spring.io/)
+  * Spring Web 
+  * Spring Data JPA
+  * H2 Database
+  * Observable
+    * Spring Boot Actuator
+    * OpenTelemetry
+    * [Appender Instrumentation for Logback](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/logback/logback-appender-1.0/library/README.md)
