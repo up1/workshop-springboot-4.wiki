@@ -20,6 +20,7 @@
 ```
 
 ## Config RestClient
+* Timeout
 RestClientConfig.java
 ```
 import org.springframework.context.annotation.Bean;
